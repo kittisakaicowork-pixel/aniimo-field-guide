@@ -286,7 +286,7 @@ def main():
             polite.get("https://aniidex.com" + e["art"], dest)
         return f"img/events/{e['slug']}.webp" if dest.exists() else ""
     events = [dict(slug=e["slug"], t=e["title"], run=e["run"], kind=e["kind"], ends=e["ends_in"], starts=e["starts_in"],
-                   d=e["intro"], rules=e["rules"], rw=e["rewards"], dates=e["dates"], img=event_art(e)) for e in raw.get("events", [])]
+                   d=e["intro"], rules=e["rules"], rw=e["rewards"], dates=e["dates"], img=event_art(e)) for e in raw.get("events", []) if e.get("title")]
 
     # ------------------------------------------------ data
     aniimo, skills, partners = [], {}, {}
